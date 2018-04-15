@@ -5,3 +5,8 @@
 2. Install Tomcat http://www-us.apache.org/dist/tomcat/tomcat-8/v8.5.30/bin/apache-tomcat-8.5.30.exe
 
 3. Copy the frontend/target/BeesnDrawTrading.war over to $CATALINA_BASE/webapps/
+
+
+### Notes and Issues
+
+1. Once up and running you can go to http://localhost:8080/BeesndrawTrading/ to access the report generator webpage.
