@@ -117,5 +117,41 @@ signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 
 ```
 
+* RSI Strat
+
+```
+input price = close;
+input length = 14;
+input over_bought = 70;
+input over_sold = 30;
+input rsiAverageType = AverageType.WILDERS;
+
+def rsi = reference RSI(price = price, length = length, averageType = rsiAverageType);
+
+#AddOrder(OrderType.BUY_AUTO, rsi crosses above over_sold, tickColor = GetColor(0), arrowColor = GetColor(0), name = "RSI_LE");
+#AddOrder(OrderType.SELL_AUTO, rsi crosses below over_bought, tickColor = GetColor(1), arrowColor = GetColor(1), name = "RSI_SE");
+
+```
+This one is little tricky as you can see RSI is not plotted with price. So to get the plot to happen we need to first convert the rsi condition to boolean using crosses 
+
+
+```
+
+# If non price action, we need to use crosses indicators
+input crossingType = {default above, below};
+
+#Instead of using rsi as above we will use crosses functionality here.
+# If rsi crosses above over_sold
+plot signalBuy = Crosses(RSI(length = length, averageType = rsiAverageType).RSI, over_sold, crossingType == crossingType.above);
+
+# IF rsi crosses below over_bought
+plot signalSell = Crosses(RSI(length = length, averageType = rsiAverageType).RSI, over_bought, crossingType == crossingType.below);
+
+
+signalBuy.DefineColor("Above", GetColor(6));
+signalSell.DefineColor("Below", GetColor(7));
+signalBuy.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_UP);
+signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
+```
 ### Study to Strategy
 
