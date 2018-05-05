@@ -153,6 +153,75 @@ signalSell.DefineColor("Below", GetColor(7));
 signalBuy.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_UP);
 signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 ```
+
+
+```
+#PriceSwing strategy
+input swingType = {default "Pivot High-Low", "Bollinger Bands Crossover", "RSI Crossover", "RSI + Higher Low / Lower High"};
+input length = 12;
+input exitLength = 20;
+input deviations = 2.0;
+input overbought = 60;
+input oversold = 40;
+input averageType = AverageType.SIMPLE;
+
+def rsi = reference RSI(length = length, "average type" = averageType);
+def bbUpperBand = MovingAverage(averageType, close, length) + deviations * StDev(close, length);
+def bbLowerBand = MovingAverage(averageType, close, length) - deviations * StDev(close, length);
+
+def upSwing;
+def downSwing;
+switch (swingType) {
+case "Pivot High-Low":
+    upSwing = low[1] < low[2] and low[1] < low;
+    downSwing = high[1] > high[2] and high[1] > high;
+case "Bollinger Bands Crossover":
+    upSwing = close crosses above bbLowerBand;
+    downSwing = close crosses below bbUpperBand;
+case "RSI Crossover":
+    upSwing = rsi crosses above oversold;
+    downSwing = rsi crosses below overbought;
+case "RSI + Higher Low / Lower High":
+    upSwing = rsi < oversold and low > low[1];
+    downSwing = rsi > overbought and high < high[1];
+}
+
+def entryPrice = EntryPrice();
+def afterEntryCount = if IsNaN(entryPrice[1]) and !IsNaN(entryPrice) then 1 else if !IsNaN(entryPrice) then afterEntryCount[1] + 1 else Double.NaN;
+
+AddOrder(OrderType.BUY_TO_OPEN, upSwing, tickcolor = GetColor(0), arrowcolor = GetColor(0), name = "PriceSwingLE");
+AddOrder(OrderType.SELL_TO_OPEN, downSwing, tickcolor = GetColor(1), arrowcolor = GetColor(1), name = "PriceSwingSE");
+AddOrder(OrderType.BUY_TO_CLOSE, afterEntryCount > exitLength, tickcolor = GetColor(2), arrowcolor = GetColor(2), name = "PriceSwingLX");
+AddOrder(OrderType.SELL_TO_CLOSE, afterEntryCount > exitLength, tickcolor = GetColor(3), arrowcolor = GetColor(3), name = "PriceSwingSX");
+```
+
+
+Getting Alerts or placing order via strategy you will need to convert the study to two plot one for buy and one for sell.
+
+```
+input length = 12;
+input deviations = 2.0;
+input averageType = AverageType.SIMPLE;
+
+def rsi = reference RSI(length = length, "average type" = averageType);
+
+
+#Buy signals 
+AddLabel(yes, "RSI swing",color.cyan);
+def upSwing = rsi < 30 and low > low[1];
+plot signalBuy = upSwing;
+signalBuy.DefineColor("Above", GetColor(6));
+signalBuy.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_UP);
+
+
+# Sell Signals, use this as second.
+def downSwing = rsi > 60 and high < high[1];
+plot signalSell = downSwing;
+signalSell.DefineColor("Below", GetColor(7));
+signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
+```
+
+
 ### Study to Strategy
 
 
