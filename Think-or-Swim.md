@@ -232,3 +232,5 @@ signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 * http://tlc.thinkorswim.com/center/howToTos/thinkManual/Trade/Order-Entry-Tools/conditionalorders.html
 
 We should be able to convert the strategy to 2 studies then create custom conditional orders based on those study.
+
+
