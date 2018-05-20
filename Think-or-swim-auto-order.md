@@ -38,5 +38,9 @@ plot signal= RSI()."RSI" crosses above 34;
 plot exit = <>;
 ```
 
+* Once you back test the strategy you can use this to put on automated orders
+
+* Make sure to offset all Study based by 1.
+
 Notes: 
 https://www.youtube.com/watch?v=YW8ruMckbEw
