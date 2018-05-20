@@ -222,9 +222,6 @@ signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 ```
 
 
-### Study to Strategy
-
-
 ### Using Auto Orders
 
 * http://tlc.thinkorswim.com/center/howToTos/thinkManual/Trade/Active-Trader/AT-Entering-Orders.html
