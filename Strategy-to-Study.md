@@ -1,12 +1,3 @@
-### Think or Swim 
-
-Helpful links
-
-* https://github.com/jshingler/TOS-and-Thinkscript-Snippet-Collection/blob/master/TOS%20%26%20ThinkScript%20Snippet%20Collection.md
-
-* https://www.hahn-tech.com/thinkorswim-scan-to-strategy/
-
-* https://tickertape.tdameritrade.com/thinkmoney/2014/01/easy-coding-traders-build-your-own-indicator-102456
 
 ### Strategy to Study
 
@@ -222,12 +213,17 @@ signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 ```
 
 
-### Using Auto Orders
+### Helpful links
 
 * http://tlc.thinkorswim.com/center/howToTos/thinkManual/Trade/Active-Trader/AT-Entering-Orders.html
 
 * http://tlc.thinkorswim.com/center/howToTos/thinkManual/Trade/Order-Entry-Tools/conditionalorders.html
 
-We should be able to convert the strategy to 2 studies then create custom conditional orders based on those study.
+* https://github.com/jshingler/TOS-and-Thinkscript-Snippet-Collection/blob/master/TOS%20%26%20ThinkScript%20Snippet%20Collection.md
+
+* https://www.hahn-tech.com/thinkorswim-scan-to-strategy/
+
+* https://tickertape.tdameritrade.com/thinkmoney/2014/01/easy-coding-traders-build-your-own-indicator-102456
+
 
 
