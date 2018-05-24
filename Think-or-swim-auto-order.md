@@ -42,5 +42,11 @@ plot exit = <>;
 
 * Make sure to offset all Study based by 1.
 
+* Also use last 5 within 5 etc 
+ex: If last 5 bars contains a doji or not.
+```
+IsDoji() from 1 bars ago is true within 5 bars and RSI()."RSI" crosses above 29 within 5 bars
+```
+
 Notes: 
 https://www.youtube.com/watch?v=YW8ruMckbEw
