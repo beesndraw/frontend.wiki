@@ -226,4 +226,4 @@ signalSell.SetPaintingStrategy(PaintingStrategy.BOOLEAN_ARROW_DOWN);
 * https://tickertape.tdameritrade.com/thinkmoney/2014/01/easy-coding-traders-build-your-own-indicator-102456
 
 
-
+* https://github.com/jshingler/TOS-and-Thinkscript-Snippet-Collection/blob/master/snippets.md
