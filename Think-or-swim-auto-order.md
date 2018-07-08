@@ -50,3 +50,5 @@ IsDoji() from 1 bars ago is true within 5 bars and RSI()."RSI" crosses above 29 
 
 Notes: 
 https://www.youtube.com/watch?v=YW8ruMckbEw
+
+https://www.hahn-tech.com/thinkorswim-autotrade-almost/
